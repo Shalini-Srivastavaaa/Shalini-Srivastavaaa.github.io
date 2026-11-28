@@ -35,6 +35,9 @@
     #projects-track { padding: 0.5rem 0 1.5rem; } /* room for the hover lift */
     #projects-track > .project-card { width: 88%; }
     @media (min-width: 768px) { #projects-track > .project-card { width: calc((100% - 2rem) / 2); } }
+    /* centred on the cards: the track has 0.5rem of padding above them and 1.5rem below */
+    #projects-side-next { top: calc(50% - 0.5rem); transform: translateY(-50%); right: -1rem; z-index: 10; }
+    @media (min-width: 768px) { #projects-side-next { right: -1.5rem; } }
     .project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
   </style>
 </head>
@@ -241,6 +244,7 @@
         </div>
       </div>
 
+      <div class="relative">
       <!-- Cards scroll sideways. To add a project: duplicate one card inside this div. -->
       <div id="projects-track" class="no-scrollbar flex gap-8 overflow-x-auto snap-x snap-mandatory scroll-smooth">
         <!-- Tool-Call Verifier Project Card -->
@@ -380,6 +384,13 @@
             -->
           </div>
         </div>
+      </div>
+
+      <!-- Middle arrow: shows there are more projects to the side; hidden on the last one -->
+      <button id="projects-side-next" onclick="scrollProjects(1)" aria-label="Show more projects"
+              class="absolute w-12 h-12 rounded-full border border-zinc-600 bg-black/70 hover:bg-black text-white flex items-center justify-center text-2xl transition">
+        →
+      </button>
       </div>
 
       <!-- Dots -->
@@ -625,7 +636,10 @@
         document.getElementById(`${name}-counter`).textContent =
           visible > 1 ? `${first + 1}–${last} of ${cards.length}` : `${first + 1} of ${cards.length}`;
         document.getElementById(`${name}-prev`).disabled = track.scrollLeft <= 2;
-        document.getElementById(`${name}-next`).disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        document.getElementById(`${name}-next`).disabled = atEnd;
+        const sideArrow = document.getElementById(`${name}-side-next`);
+        if (sideArrow) sideArrow.style.display = atEnd ? 'none' : '';
         [...dots.children].forEach((dot, i) => {
           const on = i >= first && i < last;
           dot.className = 'h-2 rounded-full transition-all ' + (on ? 'w-6 bg-white' : 'w-2 bg-zinc-700');
