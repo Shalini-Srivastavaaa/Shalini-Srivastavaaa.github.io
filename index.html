@@ -29,6 +29,8 @@
     .project-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     #projects .project-card { min-width: 0; } /* lets the cards shrink to the screen on phones */
     @media (max-width: 420px) { #projects .project-card .font-mono { font-size: 0.7rem; } #projects .project-card .font-mono span { padding-left: 0.4rem; padding-right: 0.4rem; } }
+    /* three buttons: they move onto a second row instead of squeezing their labels */
+    .call-actions > * { flex: 1 1 10rem; white-space: nowrap; }
     .project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
   </style>
 </head>
@@ -310,6 +312,56 @@
           </div>
         </div>
 
+        <!-- AI Calling with RAG Project Card -->
+        <div class="project-card bg-zinc-900 border border-zinc-700 rounded-3xl p-8 flex flex-col">
+
+          <div class="relative h-56 rounded-2xl overflow-hidden mb-6 border border-zinc-700 bg-zinc-800">
+            <img src="ai-calling-with-rag/3-calls.webp" style="object-position: top"
+                 class="w-full h-56 object-cover" alt="AI Calling with RAG dashboard preview" loading="lazy">
+          </div>
+
+          <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+            <h3 class="text-2xl font-semibold">AI Calling with RAG</h3>
+            <span class="px-4 py-1 bg-emerald-900 text-emerald-300 text-xs rounded-full whitespace-nowrap">Voice AI · RAG</span>
+          </div>
+
+          <p class="text-zinc-400 mb-6">A voice agent that places phone calls over SIP and answers questions from uploaded documents while the caller is on the line. Its RAG pipeline uses hybrid retrieval (BM25 plus local embeddings, rank fusion) and searches about 15,000 chunks in a median of ~40 ms. In a single run of typed test questions the voice model got 34 of 34 key facts right on the FAQ and 36 of 39 with 1 MB of distractor content. On a phone call, response latency was ~2 s at the agent and about 2.5 s as heard by the caller.</p>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">LiveKit Agents</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Gemini Live</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">SIP</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Hybrid RAG</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">FastAPI</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">React</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Docker</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Python</span>
+          </div>
+
+          <div class="mt-auto">
+            <!-- CALL RECORDING LINK: replace PASTE-CALL-RECORDING-LINK-HERE with the link to an audio file
+                 (MP3 or M4A), for example ai-calling-with-rag/call-recording.mp3 after uploading it to that folder -->
+            <audio id="call-audio" class="hidden w-full mb-4" controls preload="none"
+                   src="PASTE-CALL-RECORDING-LINK-HERE"></audio>
+            <p id="call-note" class="hidden text-sm text-zinc-500 text-center mb-4" role="status">The call recording will be added soon.</p>
+
+          <div class="call-actions flex flex-wrap gap-3">
+            <button onclick="openGalleryModal('callrag')"
+               class="flex-1 text-center py-4 border border-zinc-700 hover:border-white rounded-2xl transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-images"></i> Show Full Images
+            </button>
+            <button onclick="listenToCall()"
+               class="flex-1 text-center py-4 border border-zinc-700 hover:border-white rounded-2xl transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-headphones"></i> Listen to Call
+            </button>
+            <a href="https://github.com/Shalini-Srivastavaaa/AI-Calling-with-RAG" target="_blank" rel="noopener"
+               class="flex-1 text-center py-4 border border-zinc-700 hover:border-white rounded-2xl transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+          </div>
+          </div>
+        </div>
+
         <!-- To add a project: duplicate one of the cards above -->
       </div>
     </div>
@@ -345,6 +397,8 @@
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">RAG</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Vector search</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Hybrid search</span>
+            <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">BM25</span>
+            <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Reciprocal rank fusion</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Embeddings</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Elasticsearch</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Pinecone</span>
@@ -359,6 +413,7 @@
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">LiveKit Agents</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">OpenAI Realtime</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Gemini Live</span>
+            <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">SIP telephony</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Twilio Voice &amp; Media Streams</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">WebRTC</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">WebSockets</span>
@@ -373,6 +428,8 @@
           <p class="text-sm text-zinc-500 mb-4">Measuring a system before calling it done, and watching it after launch.</p>
           <div class="flex flex-wrap gap-2">
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">recall@k</span>
+            <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Hit@k</span>
+            <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">MRR</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">NDCG</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">p95/p99 latency</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">LLM-judge baselines</span>
@@ -414,9 +471,12 @@
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">FastAPI</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Pydantic</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">pytest</span>
+            <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">SQLAlchemy</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">SQL</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">PostgreSQL</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Docker</span>
+            <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">Docker Compose</span>
+            <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">nginx</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">CI/CD</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">AWS</span>
             <span class="px-3 py-1.5 bg-zinc-800 text-sm rounded-xl">GCP</span>
@@ -478,7 +538,7 @@
 
       <div class="flex justify-between items-center mb-4 px-2">
         <div>
-          <h3 class="text-2xl font-semibold">ClosingForce</h3>
+          <h3 id="gallery-title" class="text-2xl font-semibold">ClosingForce</h3>
           <p id="gallery-counter" class="text-zinc-400">1 / 8</p>
         </div>
         <button onclick="closeGalleryModal()" aria-label="Close gallery"
@@ -576,9 +636,26 @@
       }).catch(() => { label.textContent = 'Select and copy above'; });
     }
 
+    // ==================== CALL RECORDING ====================
+    const callAudio = document.getElementById('call-audio');
+
+    function showMissingRecording() {
+      callAudio.classList.add('hidden');
+      document.getElementById('call-note').classList.remove('hidden');
+    }
+
+    function listenToCall() {
+      if (!callAudio.paused) { callAudio.pause(); return; }
+      document.getElementById('call-note').classList.add('hidden');
+      callAudio.classList.remove('hidden');
+      callAudio.play().catch(error => { if (error.name === 'NotSupportedError') showMissingRecording(); });
+    }
+
+    callAudio.addEventListener('error', showMissingRecording);
+
     // ==================== GALLERY MODAL ====================
     let currentImageIndex = 0;
-    const galleryImages = [
+    const closingForceImages = [
       "https://raw.githubusercontent.com/Shalini-Srivastavaaa/Shalini-Srivastavaaa.github.io/main/Closeforce/Closeforce-1.png",
       "https://raw.githubusercontent.com/Shalini-Srivastavaaa/Shalini-Srivastavaaa.github.io/main/Closeforce/Closeforce-2.png",
       "https://raw.githubusercontent.com/Shalini-Srivastavaaa/Shalini-Srivastavaaa.github.io/main/Closeforce/Closeforce-3.png",
@@ -588,8 +665,21 @@
       "https://raw.githubusercontent.com/Shalini-Srivastavaaa/Shalini-Srivastavaaa.github.io/main/Closeforce/Closeforce-7.png",
       "https://raw.githubusercontent.com/Shalini-Srivastavaaa/Shalini-Srivastavaaa.github.io/main/Closeforce/Closeforce-8.png"
     ];
+    const galleries = {
+      closingforce: { title: 'ClosingForce', images: closingForceImages },
+      callrag: {
+        title: 'AI Calling with RAG',
+        images: ['1-assistants', '2-knowledge-base', '3-calls', '4-transcript', '5-summary', '6-analytics']
+          .map(name => `ai-calling-with-rag/${name}.webp`)
+      }
+    };
+    let galleryImages = closingForceImages;
 
-    function openGalleryModal() {
+    function openGalleryModal(project = 'closingforce') {
+      const gallery = galleries[project];
+      galleryImages = gallery.images;
+      document.getElementById('gallery-title').textContent = gallery.title;
+      document.getElementById('gallery-image').alt = `${gallery.title} screenshot`;
       document.getElementById('galleryModal').classList.remove('hidden');
       currentImageIndex = 0;
       updateGalleryImage();
