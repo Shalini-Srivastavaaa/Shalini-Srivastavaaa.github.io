@@ -31,6 +31,10 @@
     @media (max-width: 420px) { #projects .project-card .font-mono { font-size: 0.7rem; } #projects .project-card .font-mono span { padding-left: 0.4rem; padding-right: 0.4rem; } }
     /* three buttons: they move onto a second row instead of squeezing their labels */
     .call-actions > * { flex: 1 1 10rem; white-space: nowrap; }
+    /* one project per view on phones (with a peek of the next), two on wider screens */
+    #projects-track { padding: 0.5rem 0 1.5rem; } /* room for the hover lift */
+    #projects-track > .project-card { width: 88%; }
+    @media (min-width: 768px) { #projects-track > .project-card { width: calc((100% - 2rem) / 2); } }
     .project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
   </style>
 </head>
@@ -219,12 +223,28 @@
   <!-- Projects -->
   <section id="projects" class="py-24 border-t border-zinc-800">
     <div class="max-w-6xl mx-auto px-6">
-      <h2 class="text-4xl font-semibold mb-4">Featured Projects</h2>
-      <p class="text-zinc-400 mb-12">Things I build to go deeper on agents and reliability.</p>
+      <div class="flex flex-wrap items-end justify-between gap-6 mb-12">
+        <div>
+          <h2 class="text-4xl font-semibold mb-4">Featured Projects</h2>
+          <p class="text-zinc-400">Things I build to go deeper on agents and reliability.</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <p id="projects-counter" class="text-sm text-zinc-500 tabular-nums" aria-live="polite"></p>
+          <button id="projects-prev" onclick="scrollProjects(-1)" aria-label="Previous project"
+                  class="w-12 h-12 rounded-full border border-zinc-700 hover:border-zinc-400 flex items-center justify-center text-xl transition disabled:opacity-30 disabled:hover:border-zinc-700">
+            ←
+          </button>
+          <button id="projects-next" onclick="scrollProjects(1)" aria-label="Next project"
+                  class="w-12 h-12 rounded-full border border-zinc-700 hover:border-zinc-400 flex items-center justify-center text-xl transition disabled:opacity-30 disabled:hover:border-zinc-700">
+            →
+          </button>
+        </div>
+      </div>
 
-      <div class="grid md:grid-cols-2 gap-8">
+      <!-- Cards scroll sideways. To add a project: duplicate one card inside this div. -->
+      <div id="projects-track" class="no-scrollbar flex gap-8 overflow-x-auto snap-x snap-mandatory scroll-smooth">
         <!-- Tool-Call Verifier Project Card -->
-        <div class="project-card bg-zinc-900 border border-zinc-700 rounded-3xl p-8 flex flex-col">
+        <div class="project-card snap-start shrink-0 bg-zinc-900 border border-zinc-700 rounded-3xl p-8 flex flex-col">
 
           <div class="relative h-56 rounded-2xl overflow-hidden mb-6 border border-zinc-700 bg-gradient-to-br from-zinc-800 to-zinc-950 flex flex-col items-center justify-center gap-4 font-mono text-xs sm:text-sm px-3">
             <div class="flex items-center gap-2 sm:gap-3 text-zinc-400">
@@ -271,8 +291,57 @@
         </div>
 
 
+        <!-- AI Calling with RAG Project Card -->
+        <div class="project-card snap-start shrink-0 bg-zinc-900 border border-zinc-700 rounded-3xl p-8 flex flex-col">
+
+          <div class="relative h-56 rounded-2xl overflow-hidden mb-6 border border-zinc-700 bg-zinc-800">
+            <img src="ai-calling-with-rag/3-calls.webp" style="object-position: top"
+                 class="w-full h-56 object-cover" alt="AI Calling with RAG dashboard preview" loading="lazy">
+          </div>
+
+          <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+            <h3 class="text-2xl font-semibold">AI Calling with RAG</h3>
+            <span class="px-4 py-1 bg-emerald-900 text-emerald-300 text-xs rounded-full whitespace-nowrap">Voice AI · RAG</span>
+          </div>
+
+          <p class="text-zinc-400 mb-6">A voice agent that places phone calls over SIP and answers questions from uploaded documents while the caller is on the line. Its RAG pipeline uses hybrid retrieval (BM25 plus local embeddings, rank fusion) and searches about 15,000 chunks in a median of ~40 ms. In a single run of typed test questions the voice model got 34 of 34 key facts right on the FAQ and 36 of 39 with 1 MB of distractor content. On a phone call, response latency was ~2 s at the agent and about 2.5 s as heard on call.</p>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">LiveKit Agents</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Gemini Live</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">SIP</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Hybrid RAG</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">FastAPI</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">React</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Docker</span>
+            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Python</span>
+          </div>
+
+          <div class="mt-auto">
+            <!-- Call recording: to change it, upload another audio file and update the src below -->
+            <audio id="call-audio" class="hidden w-full mb-4" style="color-scheme: dark" controls preload="none"
+                   src="ai-calling-with-rag/AI_Calling_agent.mp3"></audio>
+            <p id="call-note" class="hidden text-sm text-zinc-500 text-center mb-4" role="status">The recording could not be played.</p>
+
+          <div class="call-actions flex flex-wrap gap-3">
+            <button onclick="openGalleryModal('callrag')"
+               class="flex-1 text-center py-4 border border-zinc-700 hover:border-white rounded-2xl transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-images"></i> Show Full Images
+            </button>
+            <button onclick="listenToCall()"
+               class="flex-1 text-center py-4 border border-zinc-700 hover:border-white rounded-2xl transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-headphones"></i> Listen to Call
+            </button>
+            <a href="https://github.com/Shalini-Srivastavaaa/AI-Calling-with-RAG" target="_blank" rel="noopener"
+               class="flex-1 text-center py-4 border border-zinc-700 hover:border-white rounded-2xl transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+          </div>
+          </div>
+        </div>
+
         <!-- ClosingForce Project Card -->
-        <div class="project-card bg-zinc-900 border border-zinc-700 rounded-3xl p-8 flex flex-col">
+        <div class="project-card snap-start shrink-0 bg-zinc-900 border border-zinc-700 rounded-3xl p-8 flex flex-col">
 
           <div class="relative h-56 rounded-2xl overflow-hidden mb-6 border border-zinc-700 bg-zinc-800">
             <img src="https://raw.githubusercontent.com/Shalini-Srivastavaaa/Shalini-Srivastavaaa.github.io/main/Closeforce/Closeforce-2.png"
@@ -311,58 +380,10 @@
             -->
           </div>
         </div>
-
-        <!-- AI Calling with RAG Project Card -->
-        <div class="project-card bg-zinc-900 border border-zinc-700 rounded-3xl p-8 flex flex-col">
-
-          <div class="relative h-56 rounded-2xl overflow-hidden mb-6 border border-zinc-700 bg-zinc-800">
-            <img src="ai-calling-with-rag/3-calls.webp" style="object-position: top"
-                 class="w-full h-56 object-cover" alt="AI Calling with RAG dashboard preview" loading="lazy">
-          </div>
-
-          <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
-            <h3 class="text-2xl font-semibold">AI Calling with RAG</h3>
-            <span class="px-4 py-1 bg-emerald-900 text-emerald-300 text-xs rounded-full whitespace-nowrap">Voice AI · RAG</span>
-          </div>
-
-          <p class="text-zinc-400 mb-6">A voice agent that places phone calls over SIP and answers questions from uploaded documents while the caller is on the line. Its RAG pipeline uses hybrid retrieval (BM25 plus local embeddings, rank fusion) and searches about 15,000 chunks in a median of ~40 ms. In a single run of typed test questions the voice model got 34 of 34 key facts right on the FAQ and 36 of 39 with 1 MB of distractor content. On a phone call, response latency was ~2 s at the agent and about 2.5 s as heard by the caller.</p>
-
-          <div class="flex flex-wrap gap-2 mb-6">
-            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">LiveKit Agents</span>
-            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Gemini Live</span>
-            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">SIP</span>
-            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Hybrid RAG</span>
-            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">FastAPI</span>
-            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">React</span>
-            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Docker</span>
-            <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Python</span>
-          </div>
-
-          <div class="mt-auto">
-            <!-- Call recording: to change it, upload another audio file and update the src below -->
-            <audio id="call-audio" class="hidden w-full mb-4" style="color-scheme: dark" controls preload="none"
-                   src="ai-calling-with-rag/AI_Calling_agent.mp3"></audio>
-            <p id="call-note" class="hidden text-sm text-zinc-500 text-center mb-4" role="status">The recording could not be played.</p>
-
-          <div class="call-actions flex flex-wrap gap-3">
-            <button onclick="openGalleryModal('callrag')"
-               class="flex-1 text-center py-4 border border-zinc-700 hover:border-white rounded-2xl transition flex items-center justify-center gap-2">
-              <i class="fa-solid fa-images"></i> Show Full Images
-            </button>
-            <button onclick="listenToCall()"
-               class="flex-1 text-center py-4 border border-zinc-700 hover:border-white rounded-2xl transition flex items-center justify-center gap-2">
-              <i class="fa-solid fa-headphones"></i> Listen to Call
-            </button>
-            <a href="https://github.com/Shalini-Srivastavaaa/AI-Calling-with-RAG" target="_blank" rel="noopener"
-               class="flex-1 text-center py-4 border border-zinc-700 hover:border-white rounded-2xl transition flex items-center justify-center gap-2">
-              <i class="fa-brands fa-github"></i> GitHub
-            </a>
-          </div>
-          </div>
-        </div>
-
-        <!-- To add a project: duplicate one of the cards above -->
       </div>
+
+      <!-- Dots -->
+      <div id="projects-dots" class="flex justify-center gap-2 mt-8"></div>
     </div>
   </section>
 
@@ -578,53 +599,51 @@
       if (e.key === 'Escape') closeContactModal();
     });
 
-    // ==================== SELECTED WORK CAROUSEL ====================
-    const workTrack = document.getElementById('work-track');
-    const workCards = [...workTrack.querySelectorAll('.work-card')];
-    const workDots = document.getElementById('work-dots');
+    // ==================== SIDEWAYS CAROUSELS (work and projects) ====================
+    function createCarousel(name, label) {
+      const track = document.getElementById(`${name}-track`);
+      const cards = [...track.children];
+      const dots = document.getElementById(`${name}-dots`);
 
-    workCards.forEach((card, i) => {
-      const dot = document.createElement('button');
-      dot.className = 'h-2 rounded-full transition-all bg-zinc-700';
-      dot.setAttribute('aria-label', `Go to work ${i + 1}`);
-      dot.onclick = () => workTrack.scrollTo({ left: card.offsetLeft - workCards[0].offsetLeft, behavior: 'smooth' });
-      workDots.appendChild(dot);
-    });
+      const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+      const step = () => cards[0].offsetWidth + gap();
+      const visibleCount = () => Math.max(1, Math.round((track.clientWidth + gap()) / step()));
+      const goTo = i => track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
 
-    function workStep() {
-      const gap = parseFloat(getComputedStyle(workTrack).columnGap) || 0;
-      return workCards[0].offsetWidth + gap;
-    }
-
-    function workVisible() {
-      const gap = parseFloat(getComputedStyle(workTrack).columnGap) || 0;
-      return Math.max(1, Math.round((workTrack.clientWidth + gap) / workStep()));
-    }
-
-    function scrollWork(dir) {
-      const maxFirst = workCards.length - workVisible();
-      const target = Math.min(maxFirst, Math.max(0, Math.round(workTrack.scrollLeft / workStep()) + dir));
-      workTrack.scrollTo({ left: workCards[target].offsetLeft - workCards[0].offsetLeft, behavior: 'smooth' });
-    }
-
-    function updateWorkControls() {
-      const step = workStep();
-      const first = Math.round(workTrack.scrollLeft / step);
-      const visible = workVisible();
-      const last = Math.min(workCards.length, first + visible);
-      document.getElementById('work-counter').textContent =
-        visible > 1 ? `${first + 1}–${last} of ${workCards.length}` : `${first + 1} of ${workCards.length}`;
-      document.getElementById('work-prev').disabled = workTrack.scrollLeft <= 2;
-      document.getElementById('work-next').disabled = workTrack.scrollLeft + workTrack.clientWidth >= workTrack.scrollWidth - 2;
-      [...workDots.children].forEach((dot, i) => {
-        const on = i >= first && i < last;
-        dot.className = 'h-2 rounded-full transition-all ' + (on ? 'w-6 bg-white' : 'w-2 bg-zinc-700');
+      cards.forEach((card, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'h-2 rounded-full transition-all bg-zinc-700';
+        dot.setAttribute('aria-label', `Go to ${label} ${i + 1}`);
+        dot.onclick = () => goTo(i);
+        dots.appendChild(dot);
       });
+
+      function update() {
+        const first = Math.round(track.scrollLeft / step());
+        const visible = visibleCount();
+        const last = Math.min(cards.length, first + visible);
+        document.getElementById(`${name}-counter`).textContent =
+          visible > 1 ? `${first + 1}–${last} of ${cards.length}` : `${first + 1} of ${cards.length}`;
+        document.getElementById(`${name}-prev`).disabled = track.scrollLeft <= 2;
+        document.getElementById(`${name}-next`).disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        [...dots.children].forEach((dot, i) => {
+          const on = i >= first && i < last;
+          dot.className = 'h-2 rounded-full transition-all ' + (on ? 'w-6 bg-white' : 'w-2 bg-zinc-700');
+        });
+      }
+
+      track.addEventListener('scroll', () => requestAnimationFrame(update));
+      window.addEventListener('resize', update);
+      update();
+
+      return function (dir) {
+        const maxFirst = cards.length - visibleCount();
+        goTo(Math.min(maxFirst, Math.max(0, Math.round(track.scrollLeft / step()) + dir)));
+      };
     }
 
-    workTrack.addEventListener('scroll', () => requestAnimationFrame(updateWorkControls));
-    window.addEventListener('resize', updateWorkControls);
-    updateWorkControls();
+    const scrollWork = createCarousel('work', 'work');
+    const scrollProjects = createCarousel('projects', 'project');
 
     // ==================== COPY EMAIL ====================
     function copyEmail(btn) {
