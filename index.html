@@ -339,11 +339,10 @@
           </div>
 
           <div class="mt-auto">
-            <!-- CALL RECORDING LINK: replace PASTE-CALL-RECORDING-LINK-HERE with the link to an audio file
-                 (MP3 or M4A), for example ai-calling-with-rag/call-recording.mp3 after uploading it to that folder -->
-            <audio id="call-audio" class="hidden w-full mb-4" controls preload="none"
-                   src="PASTE-CALL-RECORDING-LINK-HERE"></audio>
-            <p id="call-note" class="hidden text-sm text-zinc-500 text-center mb-4" role="status">The call recording will be added soon.</p>
+            <!-- Call recording: to change it, upload another audio file and update the src below -->
+            <audio id="call-audio" class="hidden w-full mb-4" style="color-scheme: dark" controls preload="none"
+                   src="ai-calling-with-rag/AI_Calling_agent.mp3"></audio>
+            <p id="call-note" class="hidden text-sm text-zinc-500 text-center mb-4" role="status">The recording could not be played.</p>
 
           <div class="call-actions flex flex-wrap gap-3">
             <button onclick="openGalleryModal('callrag')"
