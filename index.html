@@ -31,6 +31,11 @@
     @media (max-width: 420px) { #projects .project-card .font-mono { font-size: 0.7rem; } #projects .project-card .font-mono span { padding-left: 0.4rem; padding-right: 0.4rem; } }
     /* three buttons: they move onto a second row instead of squeezing their labels */
     .call-actions > * { flex: 1 1 10rem; white-space: nowrap; }
+    /* phones: every project card shows its buttons one below another */
+    @media (max-width: 767px) {
+      #projects .card-actions, #projects .call-actions { flex-direction: column; }
+      #projects .card-actions > *, #projects .call-actions > * { flex: none; }
+    }
     /* one project per view on phones (with a peek of the next), two on wider screens */
     #projects-track { padding: 0.5rem 0 1.5rem; } /* room for the hover lift */
     #projects-track > .project-card { width: 88%; }
@@ -278,7 +283,7 @@
             <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Python</span>
           </div>
 
-          <div class="flex gap-3 mt-auto">
+          <div class="card-actions flex gap-3 mt-auto">
             <a href="https://github.com/Shalini-Srivastavaaa/toolcall-verifier" target="_blank" rel="noopener"
                class="flex-1 text-center py-4 border border-zinc-700 hover:border-white rounded-2xl transition flex items-center justify-center gap-2">
               <i class="fa-brands fa-github"></i> GitHub
@@ -367,7 +372,7 @@
             <span class="text-xs px-3 py-1 bg-zinc-800 rounded-full">Python</span>
           </div>
 
-          <div class="flex gap-3 mt-auto">
+          <div class="card-actions flex gap-3 mt-auto">
             <button onclick="openGalleryModal()"
                class="flex-1 text-center py-4 border border-zinc-700 hover:border-white rounded-2xl transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-images"></i> Show Full Images
